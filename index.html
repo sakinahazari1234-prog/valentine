@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Access Required 💘</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ff4d6d;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+
+        .box {
+            border: 2px solid #ff4d6d;
+            padding: 30px;
+            display: inline-block;
+            border-radius: 15px;
+        }
+
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            margin: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            position: absolute;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box" id="stage1">
+    <h2>🔒 Secure System</h2>
+    <p>Decrypting heart access...</p>
+    <button onclick="unlock()">Start Decryption</button>
+</div>
+
+<div class="box hidden" id="stage2">
+    <div class="heart">💖</div>
+    <h2>Access Granted</h2>
+    <p>Will you be my Valentine?</p>
+    <button onclick="yesClicked()">YES 💕</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+</div>
+
+<script>
+function unlock() {
+    document.getElementById("stage1").classList.add("hidden");
+    document.getElementById("stage2").classList.remove("hidden");
+}
+
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * window.innerWidth - 100;
+    const y = Math.random() * window.innerHeight - 50;
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <h1 style="color:#ff4d6d;">YAYYYYY 💘</h1>
+        <p style="font-size:24px;">You just made my heart the happiest ever.</p>
+        <div style="font-size:100px;">💖💖💖</div>
+    `;
+}
+</script>
+
+</body>
+</html>
